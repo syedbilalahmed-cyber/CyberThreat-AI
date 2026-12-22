@@ -1,0 +1,4 @@
+import { Laptop, Moon, Sun } from 'lucide-react'
+import { useTheme, type ThemeMode } from '../../hooks/useTheme'
+const options: { mode: ThemeMode; Icon: typeof Sun; label: string }[] = [{ mode: 'light', Icon: Sun, label: 'Light' }, { mode: 'dark', Icon: Moon, label: 'Dark' }, { mode: 'system', Icon: Laptop, label: 'System' }]
+export function ThemeToggle() { const { mode, setMode } = useTheme(); return <div className="flex rounded-lg border bg-surface p-1" aria-label="Theme preference">{options.map(({ mode: value, Icon, label }) => <button key={value} aria-label={`${label} theme`} title={`${label} theme`} onClick={() => setMode(value)} className={`rounded-md p-1.5 transition ${mode === value ? 'bg-primarySoft text-primary' : 'text-muted hover:text-text'}`}><Icon size={16} /></button>)}</div> }

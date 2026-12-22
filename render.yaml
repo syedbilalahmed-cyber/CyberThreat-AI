@@ -1,0 +1,56 @@
+services:
+  - type: web
+    name: cyberthreat-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: PROJECT_NAME
+        value: CyberThreat AI API
+      - key: API_V1_PREFIX
+        value: /api/v1
+      - key: MONGODB_DB_NAME
+        value: cyberthreat_ai
+      - key: AUTH_COOKIE_NAME
+        value: cyberthreat_session
+      - key: AUTH_COOKIE_SECURE
+        value: "True"
+      - key: AUTH_COOKIE_SAMESITE
+        value: lax
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: JWT_EXPIRE_HOURS
+        value: "24"
+      - key: JWT_REMEMBER_DAYS
+        value: "30"
+      - key: AI_PROVIDER
+        value: nvidia
+      - key: NVIDIA_MODEL
+        value: nvidia/nemotron-3.5-lightning-30b-a3b
+      - key: NVIDIA_BASE_URL
+        value: https://integrate.api.nvidia.com/v1
+      - key: NVIDIA_TIMEOUT_SECONDS
+        value: "30.0"
+      - key: VIRUSTOTAL_KEY_CREDIT_LIMIT
+        value: "20"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
+      - key: VIRUSTOTAL_API_KEY
+        sync: false
+      - key: VIRUSTOTAL_API_KEY_2
+        sync: false
+      - key: VIRUSTOTAL_API_KEY_3
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false

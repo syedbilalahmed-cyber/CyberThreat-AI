@@ -1,0 +1,3770 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CyberThreat AI API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Service Health Check",
+        "description": "Check API server health.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/status": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Check MongoDB Authentication Status",
+        "description": "Returns non-sensitive configuration and connectivity status for MongoDB.",
+        "operationId": "auth_status_api_auth_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthStatusResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Register a New User Account",
+        "description": "Validates unique email, password strength, and confirmation, stores a bcrypt-hashed password in MongoDB, and starts an authenticated HTTP-only cookie session.",
+        "operationId": "register_api_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Authenticate Existing User",
+        "description": "Verifies credentials against MongoDB using bcrypt and sets a secure HTTP-only JWT cookie.",
+        "operationId": "login_api_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get Current Authenticated User",
+        "description": "Protected endpoint returning the currently authenticated user profile from the HTTP-only JWT cookie or Bearer token.",
+        "operationId": "me_api_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Log Out Current User",
+        "description": "Clears the HTTP-only authentication session cookie.",
+        "operationId": "logout_api_auth_logout_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthMessageResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/profile": {
+      "put": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Update Current User Profile",
+        "operationId": "update_profile_api_auth_profile_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/auth/change-password": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Change Current User Password",
+        "operationId": "change_password_api_auth_change_password_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthMessageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/auth/account": {
+      "delete": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Delete Current User Account and All Own Data",
+        "operationId": "delete_account_api_auth_account_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthMessageResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/auth/verify-key": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Verify API Key or Active Session",
+        "description": "Use X-API-Key: ctai_... to verify your backend API key.",
+        "operationId": "verify_api_key_api_auth_verify_key_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Verify Api Key Api Auth Verify Key Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/auth/api-keys": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "List Active API Keys for Current User",
+        "operationId": "list_api_keys_api_auth_api_keys_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ApiKeyItem"
+                  },
+                  "type": "array",
+                  "title": "Response List Api Keys Api Auth Api Keys Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Generate a New Backend API Key",
+        "description": "Creates a unique ctai_... API key bound to your account. The raw key is returned ONCE.",
+        "operationId": "create_api_key_api_auth_api_keys_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateApiKeyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateApiKeyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/auth/api-keys/{key_id}": {
+      "delete": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Revoke an API Key (Owner Only)",
+        "operationId": "revoke_api_key_api_auth_api_keys__key_id__delete",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "key_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Key Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthMessageResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/scans/dashboard": {
+      "get": {
+        "tags": [
+          "User Scans & Analytics"
+        ],
+        "summary": "Get Real-Time Dashboard Stats for Authenticated User",
+        "operationId": "get_dashboard_api_scans_dashboard_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Dashboard Api Scans Dashboard Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/scans/reports": {
+      "get": {
+        "tags": [
+          "User Scans & Analytics"
+        ],
+        "summary": "List Investigation Reports for Authenticated User",
+        "operationId": "list_reports_api_scans_reports_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Reports Api Scans Reports Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/scans/export": {
+      "get": {
+        "tags": [
+          "User Scans & Analytics"
+        ],
+        "summary": "Export All Scan Data for Authenticated User",
+        "operationId": "export_scans_api_scans_export_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/scans": {
+      "get": {
+        "tags": [
+          "User Scans & Analytics"
+        ],
+        "summary": "List Saved Scans for Authenticated User",
+        "operationId": "list_scans_api_scans_get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional indicator type filter",
+              "title": "Type"
+            },
+            "description": "Optional indicator type filter"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional target search query",
+              "title": "Q"
+            },
+            "description": "Optional target search query"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Scans Api Scans Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "User Scans & Analytics"
+        ],
+        "summary": "Clear All Saved Scans for Authenticated User",
+        "operationId": "clear_scans_api_scans_delete",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Clear Scans Api Scans Delete"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/scans/{scan_id}": {
+      "get": {
+        "tags": [
+          "User Scans & Analytics"
+        ],
+        "summary": "Get Single Saved Scan (Owner Only)",
+        "operationId": "get_scan_api_scans__scan_id__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "scan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scan Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Scan Api Scans  Scan Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "User Scans & Analytics"
+        ],
+        "summary": "Delete Single Saved Scan (Owner Only)",
+        "operationId": "delete_scan_api_scans__scan_id__delete",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "scan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Scan Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Delete Scan Api Scans  Scan Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "description": "Returns the current operational status, version, and server environment.",
+        "operationId": "health_check_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze/virustotal/status": {
+      "get": {
+        "tags": [
+          "Threat Analysis"
+        ],
+        "summary": "Check VirusTotal API Connectivity",
+        "description": "Verifies whether the backend VirusTotal API key is valid and connected without exposing the key.",
+        "operationId": "virustotal_status_api_v1_analyze_virustotal_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Virustotal Status Api V1 Analyze Virustotal Status Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze/url": {
+      "post": {
+        "tags": [
+          "Threat Analysis"
+        ],
+        "summary": "Analyze URL Phishing Threat & Domain/IP/TLS/HTTP Intelligence",
+        "description": "Analyzes a URL using the trained GradientBoostingClassifier ML model, authoritative RDAP/DNS intelligence, real IP/ASN intelligence, live TLS handshake, and live HTTP response headers.",
+        "operationId": "analyze_url_api_v1_analyze_url_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/URLAnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/URLAnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze/target": {
+      "post": {
+        "tags": [
+          "Threat Analysis"
+        ],
+        "summary": "Unified Target Threat Analysis & Routing",
+        "description": "Routes security targets (URL, Domain, IPv4/IPv6, File, Hash) according to strict architectural guidelines. ML inference is applied exclusively to URLs.",
+        "operationId": "analyze_target_api_v1_analyze_target_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TargetAnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetAnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analyze/file": {
+      "post": {
+        "tags": [
+          "Threat Analysis"
+        ],
+        "summary": "Safe Static File Threat Analysis & VirusTotal Lookup",
+        "description": "Uploads a file for safe in-memory cryptographic hash extraction (MD5, SHA-1, SHA-256) and VirusTotal threat lookup.",
+        "operationId": "analyze_file_api_v1_analyze_file_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_analyze_file_api_v1_analyze_file_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetAnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analyze/topology": {
+      "post": {
+        "tags": [
+          "Threat Analysis"
+        ],
+        "summary": "Normalized Threat Relationship Graph Topology",
+        "description": "Constructs dynamic topology nodes and edges with strict source attribution from authoritative scan evidence.",
+        "operationId": "analyze_topology_api_v1_analyze_topology_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TargetAnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopologyGraphResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat/status": {
+      "get": {
+        "tags": [
+          "AI Security Assistant"
+        ],
+        "summary": "Check AI Assistant availability",
+        "description": "Returns connectivity status and available models for configured AI providers (OpenAI / Ollama).",
+        "operationId": "get_ai_status_api_v1_chat_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat": {
+      "post": {
+        "tags": [
+          "AI Security Assistant"
+        ],
+        "summary": "Interactive AI Threat Analysis Chat",
+        "description": "Conversational security assistant explaining actual scan indicators, evidence, and recommendations via configured AI provider.",
+        "operationId": "chat_with_assistant_api_v1_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/chat/upload-file": {
+      "post": {
+        "tags": [
+          "AI Security Assistant"
+        ],
+        "summary": "Safe Static File Upload & Threat Analysis",
+        "description": "Performs safe static metadata extraction, cryptographic hashing (MD5, SHA-1, SHA-256), VirusTotal-first threat routing, and local AI explanation.",
+        "operationId": "upload_and_analyze_file_api_v1_chat_upload_file_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_and_analyze_file_api_v1_chat_upload_file_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileUploadAnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiKeyItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "key_prefix": {
+            "type": "string",
+            "title": "Key Prefix"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active",
+            "default": true
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "last_used_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Used At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "key_prefix"
+        ],
+        "title": "ApiKeyItem",
+        "description": "Safe API key metadata (never contains raw key or hash)."
+      },
+      "AuthMessageResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "AuthMessageResponse",
+        "description": "Simple confirmation message response."
+      },
+      "AuthResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "default": true
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserPublic"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message",
+          "user"
+        ],
+        "title": "AuthResponse",
+        "description": "Standard authentication response containing the authenticated user."
+      },
+      "AuthStatusResponse": {
+        "properties": {
+          "configured": {
+            "type": "boolean",
+            "title": "Configured"
+          },
+          "connected": {
+            "type": "boolean",
+            "title": "Connected"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "configured",
+          "connected",
+          "message"
+        ],
+        "title": "AuthStatusResponse",
+        "description": "Non-sensitive MongoDB authentication readiness status."
+      },
+      "Body_analyze_file_api_v1_analyze_file_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "Target file for safe static threat analysis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_analyze_file_api_v1_analyze_file_post"
+      },
+      "Body_upload_and_analyze_file_api_v1_chat_upload_file_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "Target file for static metadata and threat analysis"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt",
+            "description": "Optional custom user question about the file"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_and_analyze_file_api_v1_chat_upload_file_post"
+      },
+      "ChangePasswordRequest": {
+        "properties": {
+          "current_password": {
+            "type": "string",
+            "maxLength": 72,
+            "minLength": 1,
+            "title": "Current Password"
+          },
+          "new_password": {
+            "type": "string",
+            "maxLength": 72,
+            "minLength": 8,
+            "title": "New Password"
+          },
+          "confirm_password": {
+            "type": "string",
+            "maxLength": 72,
+            "minLength": 8,
+            "title": "Confirm Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "current_password",
+          "new_password",
+          "confirm_password"
+        ],
+        "title": "ChangePasswordRequest",
+        "description": "Payload for changing the authenticated user's password."
+      },
+      "ChatMessage": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant",
+              "system"
+            ],
+            "title": "Role",
+            "description": "Sender role: 'user', 'assistant', or 'system'"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content",
+            "description": "Message text content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "ChatMessage",
+        "description": "Single message in the chat thread."
+      },
+      "ChatRequest": {
+        "properties": {
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/ChatMessage"
+            },
+            "type": "array",
+            "title": "Messages",
+            "description": "Sequential conversation history ending with the latest user message"
+          },
+          "scan_context": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scan Context",
+            "description": "Actual current threat analysis result dictionary (no demo or hardcoded values)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "messages"
+        ],
+        "title": "ChatRequest",
+        "description": "Chatbot invocation payload with full thread history and optional current scan context."
+      },
+      "ChatResponse": {
+        "properties": {
+          "reply": {
+            "type": "string",
+            "title": "Reply",
+            "description": "AI generated explanation or response text"
+          },
+          "model_used": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Used",
+            "description": "Identifier of the local AI model used (e.g., 'llama3')"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "success",
+              "unavailable",
+              "error"
+            ],
+            "title": "Status",
+            "description": "AI service status: 'success', 'unavailable', or 'error'"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "Specific error details if Ollama was unreachable"
+          },
+          "scanned_at": {
+            "type": "string",
+            "title": "Scanned At",
+            "description": "ISO 8601 timestamp of when the response was processed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reply",
+          "status",
+          "scanned_at"
+        ],
+        "title": "ChatResponse",
+        "description": "Response returned by the local AI security assistant."
+      },
+      "CreateApiKeyRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 2,
+            "title": "Name",
+            "description": "Friendly label for this API key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "CreateApiKeyRequest",
+        "description": "Payload for creating a new user-scoped backend API key."
+      },
+      "CreateApiKeyResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "key_prefix": {
+            "type": "string",
+            "title": "Key Prefix"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Is Active",
+            "default": true
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "last_used_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Used At"
+          },
+          "api_key": {
+            "type": "string",
+            "title": "Api Key"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "default": "API key created. Copy it now \u2014 it will not be shown again."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "key_prefix",
+          "api_key"
+        ],
+        "title": "CreateApiKeyResponse",
+        "description": "Returned ONCE when a new API key is created."
+      },
+      "DNSData": {
+        "properties": {
+          "A": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "A",
+            "description": "IPv4 Address records"
+          },
+          "AAAA": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Aaaa",
+            "description": "IPv6 Address records"
+          },
+          "CNAME": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cname",
+            "description": "Canonical Name records"
+          },
+          "MX": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Mx",
+            "description": "Mail Exchange records"
+          },
+          "NS": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ns",
+            "description": "Nameserver records"
+          },
+          "TXT": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Txt",
+            "description": "Text records"
+          },
+          "SOA": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Soa",
+            "description": "Start of Authority records"
+          },
+          "CAA": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Caa",
+            "description": "Certification Authority Authorization records"
+          }
+        },
+        "type": "object",
+        "title": "DNSData",
+        "description": "DNS records collected for the target domain."
+      },
+      "DomainIntelligenceData": {
+        "properties": {
+          "domain": {
+            "type": "string",
+            "title": "Domain",
+            "description": "Target domain name or hostname"
+          },
+          "registrar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registrar",
+            "description": "Domain registrar name"
+          },
+          "registrar_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registrar Id",
+            "description": "IANA Registrar ID"
+          },
+          "created": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created",
+            "description": "Creation / registration date timestamp"
+          },
+          "updated": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated",
+            "description": "Last updated timestamp"
+          },
+          "expires": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires",
+            "description": "Domain expiration date timestamp"
+          },
+          "domain_age_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Domain Age Days",
+            "description": "Calculated domain age in days"
+          },
+          "status": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Status",
+            "description": "Domain status codes"
+          },
+          "nameservers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Nameservers",
+            "description": "Authoritative nameservers"
+          },
+          "dnssec": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dnssec",
+            "description": "DNSSEC delegation signed status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "domain"
+        ],
+        "title": "DomainIntelligenceData",
+        "description": "RDAP domain registration and lifecycle metadata."
+      },
+      "FileMetadataData": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename",
+            "description": "File name"
+          },
+          "extension": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extension",
+            "description": "File extension"
+          },
+          "mime_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mime Type",
+            "description": "MIME content type"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes",
+            "description": "File size in bytes"
+          },
+          "md5": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Md5",
+            "description": "MD5 hash"
+          },
+          "sha1": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sha1",
+            "description": "SHA-1 hash"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sha256",
+            "description": "SHA-256 hash"
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename"
+        ],
+        "title": "FileMetadataData",
+        "description": "File metadata and cryptographic hash analysis."
+      },
+      "FileUploadAnalysisResponse": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename",
+            "description": "Sanitized original filename"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes",
+            "description": "File size in bytes"
+          },
+          "mime_type": {
+            "type": "string",
+            "title": "Mime Type",
+            "description": "Detected MIME type"
+          },
+          "md5": {
+            "type": "string",
+            "title": "Md5",
+            "description": "MD5 hash hex string"
+          },
+          "sha1": {
+            "type": "string",
+            "title": "Sha1",
+            "description": "SHA-1 hash hex string"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256",
+            "description": "SHA-256 hash hex string"
+          },
+          "target_analysis": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Target Analysis",
+            "description": "Result of target routing (VirusTotal FIRST -> Open-Source fallback)"
+          },
+          "ai_explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Explanation",
+            "description": "Local AI security analyst explanation of the file and hashes"
+          },
+          "ai_status": {
+            "type": "string",
+            "enum": [
+              "success",
+              "unavailable",
+              "error"
+            ],
+            "title": "Ai Status",
+            "description": "Status of the AI explanation generation",
+            "default": "success"
+          },
+          "scanned_at": {
+            "type": "string",
+            "title": "Scanned At",
+            "description": "Scan timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "size_bytes",
+          "mime_type",
+          "md5",
+          "sha1",
+          "sha256",
+          "target_analysis",
+          "scanned_at"
+        ],
+        "title": "FileUploadAnalysisResponse",
+        "description": "Response returned after safe static file metadata and cryptographic hash analysis."
+      },
+      "HTTPIntelligenceData": {
+        "properties": {
+          "initial_url": {
+            "type": "string",
+            "title": "Initial Url",
+            "description": "Initial target URL before request"
+          },
+          "final_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Url",
+            "description": "Final resolved URL after following redirects"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "HTTP probe status ('reachable', 'timeout', 'connection_failed', 'error')"
+          },
+          "status_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Code",
+            "description": "Actual HTTP response status code"
+          },
+          "status_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Text",
+            "description": "HTTP status reason phrase (e.g. 'OK')"
+          },
+          "redirect_count": {
+            "type": "integer",
+            "title": "Redirect Count",
+            "description": "Total count of intermediate redirects observed",
+            "default": 0
+          },
+          "redirect_chain": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Redirect Chain",
+            "description": "Ordered list of redirected URLs"
+          },
+          "server": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Server",
+            "description": "Actual Server banner header"
+          },
+          "content_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Type",
+            "description": "Content-Type response header"
+          },
+          "content_length": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Length",
+            "description": "Content-Length in bytes"
+          },
+          "response_time_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Response Time Ms",
+            "description": "Round-trip response latency in milliseconds"
+          },
+          "hsts": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hsts",
+            "description": "HSTS header value"
+          },
+          "csp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Csp",
+            "description": "CSP header value"
+          },
+          "x_frame_options": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X Frame Options",
+            "description": "X-Frame-Options header value"
+          },
+          "x_content_type_options": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X Content Type Options",
+            "description": "X-Content-Type-Options header value"
+          },
+          "referrer_policy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Referrer Policy",
+            "description": "Referrer-Policy header value"
+          },
+          "security_headers": {
+            "$ref": "#/components/schemas/SecurityHeadersData"
+          },
+          "headers_present_count": {
+            "type": "integer",
+            "title": "Headers Present Count",
+            "description": "Count of active security headers",
+            "default": 0
+          },
+          "headers_missing_count": {
+            "type": "integer",
+            "title": "Headers Missing Count",
+            "description": "Count of missing recommended security headers",
+            "default": 7
+          },
+          "timeout_or_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timeout Or Error",
+            "description": "Specific error/timeout message if request failed"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "Alias for timeout_or_error"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "description": "Authoritative data source attribution",
+            "default": "HTTP Live Response"
+          },
+          "source_type": {
+            "type": "string",
+            "title": "Source Type",
+            "description": "Source metadata collector type",
+            "default": "live_http_probe"
+          },
+          "scan_timestamp": {
+            "type": "string",
+            "title": "Scan Timestamp",
+            "description": "ISO 8601 timestamp when live HTTP probe was performed"
+          },
+          "scanned_at": {
+            "type": "string",
+            "title": "Scanned At",
+            "description": "Alias for scan_timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "initial_url",
+          "status",
+          "scan_timestamp",
+          "scanned_at"
+        ],
+        "title": "HTTPIntelligenceData",
+        "description": "Live HTTP connection and response header metadata from live request."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HashIntelligenceData": {
+        "properties": {
+          "hash": {
+            "type": "string",
+            "title": "Hash",
+            "description": "Cryptographic hash string"
+          },
+          "algorithm": {
+            "type": "string",
+            "title": "Algorithm",
+            "description": "Detected algorithm (MD5, SHA1, SHA256, Unknown)"
+          },
+          "is_valid": {
+            "type": "boolean",
+            "title": "Is Valid",
+            "description": "Whether the hash format is strictly valid"
+          },
+          "length": {
+            "type": "integer",
+            "title": "Length",
+            "description": "Character length of the hash"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hash",
+          "algorithm",
+          "is_valid",
+          "length"
+        ],
+        "title": "HashIntelligenceData",
+        "description": "Hash format and validation metadata."
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Current service health status",
+            "default": "healthy"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service",
+            "description": "Service identifier",
+            "default": "cyberthreat-ai-backend"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "description": "API version"
+          },
+          "environment": {
+            "type": "string",
+            "title": "Environment",
+            "description": "Active runtime environment"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp",
+            "description": "Current server timestamp in UTC"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "environment"
+        ],
+        "title": "HealthResponse",
+        "description": "Health check response payload."
+      },
+      "IPIntelligenceData": {
+        "properties": {
+          "ip": {
+            "type": "string",
+            "title": "Ip",
+            "description": "IP address string"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "description": "IP version (IPv4 or IPv6)"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope",
+            "description": "IP scope: 'public' or 'private'"
+          },
+          "public_intelligence_available": {
+            "type": "boolean",
+            "title": "Public Intelligence Available",
+            "description": "Whether public IP intelligence is available",
+            "default": true
+          },
+          "ptr": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ptr",
+            "description": "Reverse DNS pointer record (PTR)"
+          },
+          "asn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asn",
+            "description": "Autonomous System Number (e.g. AS15169)"
+          },
+          "organization": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organization",
+            "description": "Autonomous system or registered organization name"
+          },
+          "network": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Network",
+            "description": "BGP network route / CIDR prefix"
+          },
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Country",
+            "description": "Geographic country name"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region",
+            "description": "Geographic region / state name"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City",
+            "description": "Geographic city name"
+          },
+          "isp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Isp",
+            "description": "Internet Service Provider name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ip",
+          "version",
+          "scope"
+        ],
+        "title": "IPIntelligenceData",
+        "description": "Real IP address, ASN, Geolocation, and PTR metadata."
+      },
+      "LoginRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email",
+            "description": "Registered email address"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 72,
+            "minLength": 1,
+            "title": "Password",
+            "description": "Account password"
+          },
+          "remember_me": {
+            "type": "boolean",
+            "title": "Remember Me",
+            "description": "Keep the authenticated session persistent across browser restarts",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "description": "Request payload for user sign-in."
+      },
+      "MLPredictionData": {
+        "properties": {
+          "prediction": {
+            "type": "string",
+            "enum": [
+              "legitimate",
+              "phishing"
+            ],
+            "title": "Prediction",
+            "description": "Classification label"
+          },
+          "prediction_value": {
+            "type": "integer",
+            "title": "Prediction Value",
+            "description": "Raw model class (1 or -1)"
+          },
+          "phishing_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phishing Probability",
+            "description": "Phishing probability"
+          },
+          "legitimate_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legitimate Probability",
+            "description": "Legitimate probability"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "ML model identifier"
+          },
+          "features_used": {
+            "type": "integer",
+            "title": "Features Used",
+            "description": "Feature count evaluated"
+          },
+          "features": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Features",
+            "description": "Extracted feature vector"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prediction",
+          "prediction_value",
+          "model",
+          "features_used"
+        ],
+        "title": "MLPredictionData",
+        "description": "Machine learning threat classification output (URL target type ONLY)."
+      },
+      "RegisterRequest": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Full Name",
+            "description": "User's full name"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email",
+            "description": "Unique user email address"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 72,
+            "minLength": 8,
+            "title": "Password",
+            "description": "Account password"
+          },
+          "confirm_password": {
+            "type": "string",
+            "maxLength": 72,
+            "minLength": 8,
+            "title": "Confirm Password",
+            "description": "Password confirmation"
+          },
+          "organization": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organization",
+            "description": "Optional organization or workspace name",
+            "default": "CyberThreat Workspace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "full_name",
+          "email",
+          "password",
+          "confirm_password"
+        ],
+        "title": "RegisterRequest",
+        "description": "Request payload for registering a new user account."
+      },
+      "SecurityHeadersData": {
+        "properties": {
+          "strict_transport_security": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strict Transport Security",
+            "description": "HSTS header value"
+          },
+          "content_security_policy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Security Policy",
+            "description": "CSP header value"
+          },
+          "x_frame_options": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X Frame Options",
+            "description": "X-Frame-Options header value"
+          },
+          "x_content_type_options": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X Content Type Options",
+            "description": "X-Content-Type-Options header value"
+          },
+          "referrer_policy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Referrer Policy",
+            "description": "Referrer-Policy header value"
+          },
+          "permissions_policy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Permissions Policy",
+            "description": "Permissions-Policy header value"
+          },
+          "cross_origin_opener_policy": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cross Origin Opener Policy",
+            "description": "COOP header value"
+          }
+        },
+        "type": "object",
+        "title": "SecurityHeadersData",
+        "description": "Observed HTTP response security headers."
+      },
+      "TLSIntelligenceData": {
+        "properties": {
+          "connection_success": {
+            "type": "boolean",
+            "title": "Connection Success",
+            "description": "Whether the live TLS connection was successful",
+            "default": false
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "TLS status ('valid', 'expired', 'ssl_error', 'timeout', 'connection_refused', 'unreachable', 'not_applicable')"
+          },
+          "tls_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tls Version",
+            "description": "Negotiated TLS protocol version (e.g. TLSv1.3)"
+          },
+          "protocol_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protocol Version",
+            "description": "Alias for tls_version"
+          },
+          "cipher_suite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cipher Suite",
+            "description": "Negotiated cipher suite name"
+          },
+          "certificate_subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Certificate Subject",
+            "description": "X.509 certificate subject DN"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject",
+            "description": "Alias for certificate_subject"
+          },
+          "common_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Common Name",
+            "description": "Certificate Common Name (CN)"
+          },
+          "certificate_issuer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Certificate Issuer",
+            "description": "X.509 certificate issuer DN"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer",
+            "description": "Alias for certificate_issuer"
+          },
+          "issuer_organization": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer Organization",
+            "description": "Certificate issuer organization name"
+          },
+          "valid_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid From",
+            "description": "Certificate validity start timestamp (ISO 8601)"
+          },
+          "valid_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Until",
+            "description": "Certificate expiration timestamp (ISO 8601)"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To",
+            "description": "Alias for valid_until"
+          },
+          "days_remaining": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Remaining",
+            "description": "Days remaining until expiration"
+          },
+          "days_until_expiration": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days Until Expiration",
+            "description": "Alias for days_remaining"
+          },
+          "hostname_match": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hostname Match",
+            "description": "Whether certificate SAN/CN matches target hostname"
+          },
+          "certificate_expired": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Certificate Expired",
+            "description": "Whether the certificate is currently expired"
+          },
+          "is_expired": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Expired",
+            "description": "Alias for certificate_expired"
+          },
+          "certificate_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Certificate Error",
+            "description": "Specific TLS error message if handshake failed"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "Alias for certificate_error"
+          },
+          "serial_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serial Number",
+            "description": "Certificate serial number in hexadecimal"
+          },
+          "fingerprint_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fingerprint Sha256",
+            "description": "SHA-256 certificate fingerprint hex"
+          },
+          "subject_alt_names": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Subject Alt Names",
+            "description": "Subject Alternative Names (SANs)"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "description": "Authoritative data source attribution",
+            "default": "TLS Live Connection"
+          },
+          "source_type": {
+            "type": "string",
+            "title": "Source Type",
+            "description": "Source metadata collector type",
+            "default": "live_tls_handshake"
+          },
+          "scan_timestamp": {
+            "type": "string",
+            "title": "Scan Timestamp",
+            "description": "ISO 8601 timestamp when live TLS handshake was performed"
+          },
+          "scanned_at": {
+            "type": "string",
+            "title": "Scanned At",
+            "description": "Alias for scan_timestamp"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "scan_timestamp",
+          "scanned_at"
+        ],
+        "title": "TLSIntelligenceData",
+        "description": "Authoritative TLS handshake and peer X.509 certificate metadata from live connection."
+      },
+      "TargetAnalysisRequest": {
+        "properties": {
+          "target": {
+            "type": "string",
+            "title": "Target",
+            "description": "Security indicator (URL, Domain, IP, File name/hash, or Hash)"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "URL",
+                  "DOMAIN",
+                  "IP",
+                  "FILE",
+                  "HASH"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type",
+            "description": "Optional indicator type hint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "target"
+        ],
+        "title": "TargetAnalysisRequest",
+        "description": "Universal target analysis request payload."
+      },
+      "TargetAnalysisResponse": {
+        "properties": {
+          "scan_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scan Id",
+            "description": "Persisted MongoDB scan ID when saved to the authenticated user's account"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target",
+            "description": "The analyzed target"
+          },
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "URL",
+              "DOMAIN",
+              "IP",
+              "FILE",
+              "HASH"
+            ],
+            "title": "Target Type",
+            "description": "Resolved target indicator type"
+          },
+          "scanned_at": {
+            "type": "string",
+            "title": "Scanned At",
+            "description": "Timestamp of scan execution"
+          },
+          "engine": {
+            "type": "string",
+            "title": "Engine",
+            "description": "Primary analysis engine for this target type"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "Malicious",
+              "Suspicious",
+              "Clean",
+              "Unknown"
+            ],
+            "title": "Verdict",
+            "description": "Overall threat verdict"
+          },
+          "provider_attempted": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Attempted",
+            "description": "Primary provider attempted for this target (e.g. 'VirusTotal' or 'ML Classifier')"
+          },
+          "provider_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Status",
+            "description": "Provider status ('available', 'not_configured', 'invalid_key', 'rate_limited', 'quota_unavailable', 'unavailable')"
+          },
+          "provider_used": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Used",
+            "description": "Actual provider or intelligence source used for output"
+          },
+          "fallback_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Reason",
+            "description": "Reason for fallback to open-source intelligence if primary provider was unavailable"
+          },
+          "ml_prediction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MLPredictionData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "ML prediction data (Present for URL ONLY, null for Domain/IP/File/Hash)"
+          },
+          "virustotal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VirusTotalIntelligenceData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "VirusTotal provider response (null for URL, populated for Domain/IP/File/Hash)"
+          },
+          "domain_intelligence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DomainIntelligenceData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Authoritative RDAP domain registration intelligence"
+          },
+          "dns": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DNSData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Public DNS resolution records"
+          },
+          "ips": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ips",
+            "description": "Resolved IP addresses"
+          },
+          "ip_intelligence": {
+            "items": {
+              "$ref": "#/components/schemas/IPIntelligenceData"
+            },
+            "type": "array",
+            "title": "Ip Intelligence",
+            "description": "IP, ASN, Geolocation, and PTR intelligence"
+          },
+          "tls_intelligence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TLSIntelligenceData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Live authoritative TLS handshake and certificate intelligence"
+          },
+          "http_intelligence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HTTPIntelligenceData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Live observed HTTP connection and response header intelligence"
+          },
+          "file_metadata": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FileMetadataData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "File metadata and cryptographic hashes"
+          },
+          "hash_intelligence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HashIntelligenceData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Cryptographic hash analysis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "target",
+          "target_type",
+          "scanned_at",
+          "engine",
+          "verdict"
+        ],
+        "title": "TargetAnalysisResponse",
+        "description": "Universal target analysis response payload adhering to strict routing and fallback rules."
+      },
+      "TopologyEdge": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Unique edge identifier"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "description": "Source node ID"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target",
+            "description": "Target node ID"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Relationship semantic description"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "Target Input",
+              "RDAP",
+              "DNS",
+              "IP Intelligence",
+              "VirusTotal",
+              "TLS",
+              "HTTP",
+              "File Analysis",
+              "Hash Intelligence"
+            ],
+            "title": "Source Type",
+            "description": "Data collector validating this relationship"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "target",
+          "label",
+          "source_type"
+        ],
+        "title": "TopologyEdge",
+        "description": "Normalized security graph directed edge."
+      },
+      "TopologyGraphResponse": {
+        "properties": {
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "target_type": {
+            "type": "string",
+            "title": "Target Type"
+          },
+          "scanned_at": {
+            "type": "string",
+            "title": "Scanned At"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/TopologyNode"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/TopologyEdge"
+            },
+            "type": "array",
+            "title": "Edges"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/TopologySummary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "target",
+          "target_type",
+          "scanned_at",
+          "nodes",
+          "edges",
+          "summary"
+        ],
+        "title": "TopologyGraphResponse",
+        "description": "Normalized security topology response."
+      },
+      "TopologyNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Unique node identifier"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "target",
+              "domain",
+              "ipv4",
+              "ipv6",
+              "asn",
+              "organization",
+              "network",
+              "location",
+              "nameserver",
+              "mailserver",
+              "cname",
+              "ptr",
+              "certificate",
+              "http_endpoint",
+              "file",
+              "hash",
+              "virustotal"
+            ],
+            "title": "Type",
+            "description": "Semantic entity type"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Human-readable node label"
+          },
+          "sublabel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sublabel",
+            "description": "Descriptive subtitle or category"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "Target Input",
+              "RDAP",
+              "DNS",
+              "IP Intelligence",
+              "VirusTotal",
+              "TLS",
+              "HTTP",
+              "File Analysis",
+              "Hash Intelligence"
+            ],
+            "title": "Source",
+            "description": "Authoritative data collector source"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "description": "High-level category grouping"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details",
+            "description": "Actual verified attributes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "label",
+          "source",
+          "category"
+        ],
+        "title": "TopologyNode",
+        "description": "Normalized security graph node."
+      },
+      "TopologySummary": {
+        "properties": {
+          "total_nodes": {
+            "type": "integer",
+            "title": "Total Nodes"
+          },
+          "total_edges": {
+            "type": "integer",
+            "title": "Total Edges"
+          },
+          "sources": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "Target Input",
+                "RDAP",
+                "DNS",
+                "IP Intelligence",
+                "VirusTotal",
+                "TLS",
+                "HTTP",
+                "File Analysis",
+                "Hash Intelligence"
+              ]
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_nodes",
+          "total_edges",
+          "sources"
+        ],
+        "title": "TopologySummary",
+        "description": "Summary metrics of the topology graph."
+      },
+      "URLAnalysisRequest": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "description": "The target URL to analyze for phishing/threat indicators",
+            "examples": [
+              "https://example.com"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "title": "URLAnalysisRequest",
+        "description": "Request payload for URL phishing analysis."
+      },
+      "URLAnalysisResponse": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url",
+            "description": "The analyzed URL"
+          },
+          "prediction": {
+            "type": "string",
+            "enum": [
+              "legitimate",
+              "phishing"
+            ],
+            "title": "Prediction",
+            "description": "Classification result ('legitimate' or 'phishing')"
+          },
+          "prediction_value": {
+            "type": "integer",
+            "title": "Prediction Value",
+            "description": "Raw model class prediction value (1 for legitimate, -1 for phishing)"
+          },
+          "phishing_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phishing Probability",
+            "description": "Calculated probability that the URL is phishing"
+          },
+          "legitimate_probability": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legitimate Probability",
+            "description": "Calculated probability that the URL is legitimate"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "Identifier of the trained machine learning model"
+          },
+          "features_used": {
+            "type": "integer",
+            "title": "Features Used",
+            "description": "Total count of features used for inference"
+          },
+          "features": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Features",
+            "description": "Extracted 30-feature vector for debugging"
+          },
+          "domain_intelligence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DomainIntelligenceData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Real authoritative RDAP domain intelligence"
+          },
+          "dns": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DNSData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Real public DNS record query results"
+          },
+          "ips": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ips",
+            "description": "Resolved IP addresses (IPv4 & IPv6)"
+          },
+          "ip_intelligence": {
+            "items": {
+              "$ref": "#/components/schemas/IPIntelligenceData"
+            },
+            "type": "array",
+            "title": "Ip Intelligence",
+            "description": "Real IP, ASN, Geolocation, and PTR intelligence"
+          },
+          "tls_intelligence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TLSIntelligenceData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Live authoritative TLS handshake and certificate intelligence"
+          },
+          "http_intelligence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HTTPIntelligenceData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Live observed HTTP connection and response header intelligence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "url",
+          "prediction",
+          "prediction_value",
+          "phishing_probability",
+          "legitimate_probability",
+          "model",
+          "features_used",
+          "features"
+        ],
+        "title": "URLAnalysisResponse",
+        "description": "Response payload containing real ML model prediction, probability metrics, domain, IP, TLS, and HTTP intelligence."
+      },
+      "UpdateProfileRequest": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 2,
+            "title": "Full Name"
+          },
+          "organization": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Organization",
+            "default": "CyberThreat Workspace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "full_name"
+        ],
+        "title": "UpdateProfileRequest",
+        "description": "Payload for updating the authenticated user's profile."
+      },
+      "UserPublic": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "initials": {
+            "type": "string",
+            "title": "Initials"
+          },
+          "organization": {
+            "type": "string",
+            "title": "Organization"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "last_login_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Login At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "full_name",
+          "email",
+          "initials",
+          "organization",
+          "role"
+        ],
+        "title": "UserPublic",
+        "description": "Publicly safe user profile returned to authenticated clients."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VirusTotalIntelligenceData": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Provider identifier",
+            "default": "VirusTotal"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Provider status ('not_configured', 'connected', 'invalid_key', 'rate_limited', 'quota_unavailable', 'unavailable', 'available')"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available",
+            "description": "Whether live VT data was retrieved",
+            "default": false
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error",
+            "description": "Provider status details"
+          },
+          "malicious_votes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Malicious Votes",
+            "description": "Malicious vendor count"
+          },
+          "suspicious_votes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suspicious Votes",
+            "description": "Suspicious vendor count"
+          },
+          "harmless_votes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Harmless Votes",
+            "description": "Harmless vendor count"
+          },
+          "undetected_votes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Undetected Votes",
+            "description": "Undetected vendor count"
+          },
+          "total_votes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Votes",
+            "description": "Total vendors reported"
+          },
+          "reputation": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reputation",
+            "description": "Reputation score"
+          },
+          "permalink": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Permalink",
+            "description": "Link to online report"
+          },
+          "key_slot_used": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key Slot Used",
+            "description": "Non-sensitive active key slot (key_1, key_2)"
+          },
+          "key_credits_used": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key Credits Used",
+            "description": "Credits used today on the active key slot"
+          },
+          "key_credit_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key Credit Limit",
+            "description": "Configured credit limit per key"
+          },
+          "all_keys_exhausted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "All Keys Exhausted",
+            "description": "True when all configured keys are exhausted",
+            "default": false
+          },
+          "raw_data": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Data",
+            "description": "Real VT v3 report attributes and vendor results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "VirusTotalIntelligenceData",
+        "description": "Normalized VirusTotal intelligence schema."
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "description": "Per-user backend API key generated in Settings \u2192 API Keys (format: ctai_...)",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Local CyberThreat AI Backend"
+    }
+  ]
+}

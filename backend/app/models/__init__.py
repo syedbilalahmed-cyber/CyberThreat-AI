@@ -1,0 +1,2 @@
+"""MongoDB document models package."""
+
